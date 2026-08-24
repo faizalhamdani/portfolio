@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faizal Hamdani, A.Md.Kom — Portfolio & Professional Profile</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0f172a;
+            --primary-light: #1e293b;
+            --accent: #2563eb;
+            --accent-hover: #1d4ed8;
+            --text-main: #334155;
+            --text-muted: #64748b;
+            --bg-light: #f8fafc;
+            --white: #ffffff;
+            --border: #e2e8f0;
+            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+            --radius: 12px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--text-main);
+            background-color: var(--bg-light);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Header / Navbar */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.25rem;
+            color: var(--primary);
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: var(--text-main);
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 10rem 5% 6rem 5%;
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4rem;
+            min-height: 90vh;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(37, 99, 235, 0.2);
+            color: #93c5fd;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(147, 197, 253, 0.3);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        .hero p.title-role {
+            font-size: 1.2rem;
+            color: #94a3b8;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero p.bio {
+            font-size: 1.05rem;
+            color: #cbd5e1;
+            margin-bottom: 2.5rem;
+            max-width: 650px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.8rem 1.75rem;
+            border-radius: var(--radius);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: var(--white);
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--white);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--white);
+        }
+
+        .hero-image {
+            flex-shrink: 0;
+            text-align: center;
+        }
+
+        .hero-image img {
+            width: 280px;
+            height: 340px;
+            object-fit: cover;
+            border-radius: 20px;
+            border: 4px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Container & Sections */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 6rem 2rem;
+        }
+
+        section h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 4rem;
+            font-size: 1.05rem;
+        }
+
+        /* Skills Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: transform 0.2s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .skill-card i {
+            font-size: 2rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .skill-card h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .skill-card ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .skill-card li {
+            font-size: 0.95rem;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .skill-card li::before {
+            content: "•";
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        /* Experience Timeline */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 0;
+            height: 100%;
+            width: 2px;
+            background: var(--border);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 3rem;
+            padding-left: 50px;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 11px;
+            top: 5px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--accent);
+            border: 4px solid var(--bg-light);
+        }
+
+        .timeline-content {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+        }
+
+        .timeline-content h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .company {
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .date {
+            display: inline-block;
+            background: var(--bg-light);
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .timeline-content ul {
+            list-style-type: disc;
+            padding-left: 1.2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .timeline-content li {
+            font-size: 0.95rem;
+            color: var(--text-main);
+        }
+
+        /* Certifications & Education */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .card-box {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+        }
+
+        .card-box h3 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .card-box h3 i {
+            color: var(--accent);
+        }
+
+        .list-item {
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .list-item:last-child {
+            border-bottom: none;
+        }
+
+        .list-item h4 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .list-item p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: var(--primary);
+            color: var(--white);
+            text-align: center;
+            padding: 5rem 2rem;
+            border-radius: 20px;
+            margin: 4rem 2rem;
+        }
+
+        .contact-section h2 {
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+
+        .contact-section p {
+            color: #94a3b8;
+            margin-bottom: 2.5rem;
+            font-size: 1.1rem;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 2.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1rem;
+            color: #cbd5e1;
+        }
+
+        .contact-item i {
+            color: var(--accent);
+            font-size: 1.25rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border);
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding-top: 8rem;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 2.25rem;
+            }
+
+            nav ul {
+                display: none;
+            }
+        }
+
+        /* 4-Column Grid for Projects */
+        @media (min-width: 1024px) {
+            .grid-4 {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 1.5rem;
+            }
+
+            .grid-4 .skill-card {
+                padding: 1.5rem;
+            }
+
+            .grid-4 .skill-card h3 {
+                font-size: 1.05rem;
+            }
+
+            .grid-4 .skill-card li {
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">Faizal<span>.</span>Hamdani</div>
+        <!-- Menambahkan kembali tag <nav> yang terhapus agar menu navigasi rapih -->
+        <nav>
+            <ul>
+                <li><a href="#about">Tentang</a></li>
+                <li><a href="#projects">Project</a></li>
+                <li><a href="#skills">Keahlian</a></li>
+                <li><a href="#experience">Pengalaman</a></li>
+                <li><a href="#education">Pendidikan</a></li>
+                <li><a href="#contact">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <!-- Hero Section -->
+    <section class="hero" id="about">
+        <div class="hero-content">
+            <div class="hero-badge">Available for Professional Opportunities</div>
+
+            <h1>Faizal Hamdani, A.Md.Kom</h1>
+            <p class="title-role">Supervisor Internal Audit & Business Process | ERP System Analyst | IT Infrastructure
+            </p>
+            <p class="bio">Praktisi sistem informasi dengan pengalaman luas di bidang audit operasional, pengendalian
+                internal, inventory management, administrasi, IT support, dan pengembangan sistem ERP berbasis web.
+                Berpengalaman mengevaluasi efektivitas proses bisnis dan mitigasi risiko.</p>
+
+            <div class="hero-buttons">
+                <a href="#contact" class="btn btn-primary"><i class="fas fa-envelope"></i> Hubungi Saya</a>
+                <a href="#experience" class="btn btn-outline"><i class="fas fa-briefcase"></i> Lihat Pengalaman</a>
+
+                <!-- Social Media Links: Tambahkan Link IG & TikTok Anda pada atribut href -->
+                <div style="display: flex; gap: 1.5rem; margin-top: 2rem; align-items: center;">
+                    <a href="https://www.instagram.com/faizal_hamdani/" target="_blank"
+                        style="color: #cbd5e1; font-size: 1.6rem; transition: transform 0.2s, color 0.2s;"
+                        onmouseover="this.style.color='#E1306C'; this.style.transform='scale(1.1)';"
+                        onmouseout="this.style.color='#cbd5e1'; this.style.transform='scale(1)';">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://tiktok.com/@faizal.2626" target="_blank"
+                        style="color: #cbd5e1; font-size: 1.5rem; transition: transform 0.2s, color 0.2s;"
+                        onmouseover="this.style.color='#ffffff'; this.style.transform='scale(1.1)';"
+                        onmouseout="this.style.color='#cbd5e1'; this.style.transform='scale(1)';">
+                        <i class="fab fa-tiktok"></i>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="hero-image">
+            <!-- Penyesuaian ukuran agar lebih lebar dan proporsional untuk foto full-body -->
+            <img src="afaf.png" alt="Foto Faizal Hamdani"
+                style="width: 300px; height: 440px; object-fit: cover; object-position: center top; border-radius: 20px; border: 4px solid rgba(255, 255, 255, 0.2); box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);">
+        </div>
+
+    </section>
+
+    <!-- Projects Section -->
+    <div class="container" id="projects" style="padding-top: 1;">
+        <h2>Project Portofolio</h2>
+        <p class="section-subtitle">Pengembangan sistem, ERP, dan aplikasi berbasis web yang pernah dikerjakan</p>
+
+        <div class="skills-grid grid-4">
+            <div class="skill-card">
+                <i class="fas fa-boxes"></i>
+                <h3>1. Sistem ERP</h3>
+                <ul>
+                    <li>Modul Inventory Management</li>
+                    <li>Modul Purchase / Pembelian</li>
+                    <li>Modul Sales / Penjualan</li>
+                    <li>Integrasi & Kontrol Stok</li>
+                </ul>
+            </div>
+            <div class="skill-card">
+                <i class="fas fa-globe"></i>
+                <h3>2. Website CMS Laravel</h3>
+                <ul>
+                    <li>Pengembangan CMS (Laravel 13)</li>
+                    <li>Integrasi API Produk ERP</li>
+                    <li>Manajemen Konten Dinamis</li>
+                    <li>Optimasi Performa & Keamanan</li>
+                </ul>
+            </div>
+            <div class="skill-card">
+                <i class="fas fa-file-invoice-dollar"></i>
+                <h3>3. Sistem Keuangan Internal</h3>
+                <ul>
+                    <li>Sistem Pengajuan Dana</li>
+                    <li>Sistem Pencairan Dana</li>
+                    <li>Modul Accounting & Finance</li>
+                    <li>Audit Trail & Approval Flow</li>
+                </ul>
+            </div>
+            <div class="skill-card">
+                <i class="fas fa-user-secret"></i>
+                <h3>4. Whistleblowing System</h3>
+                <ul>
+                    <li>Platform pelaporan pelanggaran internal</li>
+                    <li>Keamanan & kerahasiaan pelapor terjamin</li>
+                    <li>Dashboard monitoring tindak lanjut audit</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Skills Section -->
+    <div class="container" id="skills" style="padding-top: 0;">
+        <h2>Keahlian Profesional</h2>
+        <p class="section-subtitle">Kompetensi teknis dan fungsional di bidang IT, Audit, dan Manajemen Bisnis</p>
+
+        <div class="skills-grid">
+            <div class="skill-card">
+                <i class="fas fa-shield-alt"></i>
+                <h3>Audit & Compliance</h3>
+                <ul>
+                    <li>Internal Audit & ICS</li>
+                    <li>Risk Assessment & Monitoring</li>
+                    <li>Business Process Improvement</li>
+                    <li>System Testing & Bug ID</li>
+                </ul>
+            </div>
+            <div class="skill-card">
+                <i class="fas fa-laptop-code"></i>
+                <h3>ERP & Web Development</h3>
+                <ul>
+                    <li>ERP System Analysis & Dev</li>
+                    <li>SAP System Operations</li>
+                    <li>PHP, CodeIgniter, Laravel, Node.js</li>
+                    <li>HTML, CSS, JavaScript</li>
+                </ul>
+            </div>
+            <div class="skill-card">
+                <i class="fas fa-server"></i>
+                <h3>Infrastructure & Data</h3>
+                <ul>
+                    <li>Inventory & Warehouse Mgmt</li>
+                    <li>VPS & Server Mgmt (aaPanel)</li>
+                    <li>MikroTik Network Config</li>
+                    <li>Microsoft Excel Advanced & Reporting</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Experience Section -->
+    <div class="container" id="experience" style="padding-top: 0;">
+        <h2>Pengalaman Kerja</h2>
+        <p class="section-subtitle">Rekam jejak profesional di berbagai industri dan perusahaan terkemuka</p>
+
+        <div class="timeline">
+            <!-- Job 1 -->
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>Supervisor Internal Audit -> Bisnis Proses</h3>
+                    <div class="company">PT Global Mitratama Cemerlang — Cirebon</div>
+                    <span class="date">Mei 2023 - Sekarang</span>
+                    <ul>
+                        <li>Melaksanakan audit operasional dan kepatuhan pada seluruh unit bisnis perusahaan.</li>
+                        <li>Mengevaluasi efektivitas pengendalian internal serta mengidentifikasi risiko operasional.
+                        </li>
+                        <li>Menyusun laporan audit dan rekomendasi perbaikan untuk meningkatkan efisiensi proses bisnis.
+                        </li>
+                        <li>Melakukan monitoring terhadap tindak lanjut (corrective action) hasil audit.</li>
+                        <li>Menganalisis data operasional untuk mendukung pengambilan keputusan berbasis data.</li>
+                        <li>Berkolaborasi dengan manajemen dalam meningkatkan tata kelola perusahaan dan kepatuhan
+                            operasional.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Job 2 -->
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>Administration & IT Support</h3>
+                    <div class="company">PT Qinimart Ritel Idrisiyyah — Tasikmalaya</div>
+                    <span class="date">November 2020 - Mei 2023</span>
+                    <ul>
+                        <li>Mengelola administrasi operasional dan penyusunan laporan harian, mingguan, dan bulanan.
+                        </li>
+                        <li>Mengembangkan template pelaporan dan analisis data menggunakan Microsoft Excel.</li>
+                        <li>Melakukan analisis penjualan seluruh cabang untuk mendukung pengambilan keputusan manajemen.
+                        </li>
+                        <li>Bertanggung jawab atas instalasi, konfigurasi, pemeliharaan, dan troubleshooting perangkat
+                            komputer serta jaringan.</li>
+                        <li>Memberikan dukungan teknis kepada pengguna dan memastikan kelancaran sistem operasional.
+                        </li>
+                        <li>Berpartisipasi dalam pengembangan infrastruktur teknologi informasi perusahaan.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Job 3 -->
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>Administration Staff</h3>
+                    <div class="company">PT Ace Hardware Indonesia — Jakarta</div>
+                    <span class="date">November 2016 - Juni 2019</span>
+                    <ul>
+                        <li>Mengelola administrasi operasional harian dan transaksi inventaris.</li>
+                        <li>Melakukan update harga produk dan penyesuaian stok menggunakan sistem SAP.</li>
+                        <li>Mengelola proses penerimaan dan pengeluaran barang melalui sistem ERP perusahaan.</li>
+                        <li>Menyusun laporan stok bulanan dan tahunan.</li>
+                        <li>Melakukan analisis repeat order dan perencanaan replenishment persediaan.</li>
+                        <li>Memberikan pelatihan penggunaan SAP kepada pengguna baru.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Job 4 -->
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>Operator (Internship)</h3>
+                    <div class="company">PT Indomarco Prismatama — Purwakarta</div>
+                    <span class="date">November 2013 - Mei 2014</span>
+                    <ul>
+                        <li>Melakukan input dan verifikasi data barang masuk dan keluar.</li>
+                        <li>Memastikan ketersediaan stok produk pada area penjualan.</li>
+                        <li>Mendukung proses pengendalian inventaris dan operasional gudang.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Education & Certifications -->
+    <div class="container" id="education" style="padding-top: 0;">
+        <div class="grid-2">
+            <!-- Education -->
+            <div class="card-box">
+                <h3><i class="fas fa-graduation-cap"></i> Pendidikan Formal</h3>
+                <div class="list-item">
+                    <h4>LP3I Tasikmalaya</h4>
+                    <p>Manajemen Informatika (D3) • 2021 - 2024</p>
+                    <p style="font-size: 0.85rem; color: var(--accent); margin-top: 0.2rem;">Project: Point of Sales
+                        (POS)</p>
+                </div>
+                <div class="list-item">
+                    <h4>SMK Fadris Al-Idrisiyyah</h4>
+                    <p>Teknik Komputer dan Jaringan • 2010 - 2013</p>
+                </div>
+            </div>
+
+            <!-- Certifications -->
+            <div class="card-box">
+                <h3><i class="fas fa-award"></i> Sertifikat & Penghargaan</h3>
+                <div class="list-item">
+                    <h4>MikroTik Certified Network Associate (MTCNA)</h4>
+                    <p>MikroTik SIA</p>
+                </div>
+                <div class="list-item">
+                    <h4>Belajar Dasar Pemrograman Web</h4>
+                    <p>Dicoding Indonesia</p>
+                </div>
+                <div class="list-item">
+                    <h4>Certificate of Achievement - SAP System</h4>
+                    <p>PT Ace Hardware Indonesia Tbk (2018)</p>
+                </div>
+                <div class="list-item">
+                    <h4>Employee of The Month (2x)</h4>
+                    <p>PT Multirasa Nusantara (September 2015 & Februari 2016)</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact CTA -->
+    <div class="container" style="padding-top: 0;">
+        <div class="contact-section" id="contact">
+            <h2>Mari Terhubung</h2>
+            <p>Terbuka untuk diskusi profesional, peluang kolaborasi, maupun kesempatan karir.</p>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-phone-alt"></i>
+                    <span>0838-9853-6408</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>faizalhamdani2626@gmail.com</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Rajapolah, Tasikmalaya 46155</span>
+                </div>
+
+
+            </div>
+            <a href="mailto:faizalhamdani2626@gmail.com" class="btn btn-primary"
+                style="background: var(--white); color: var(--primary);"><i class="fas fa-paper-plane"
+                    style="color: var(--accent);"></i> Kirim Email</a>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Faizal Hamdani, A.Md.Kom. All rights reserved.</p>
+    </footer>
+
+</body>
+
+</html>
