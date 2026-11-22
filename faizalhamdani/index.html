@@ -151,7 +151,7 @@
         /* Cards and grids */
         .section-white { background: #fff; }
         .cards-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 20px; }
-        .skills-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 22px; }
+        .skills-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 20px; }
         .card {
             min-width: 0; padding: 26px; border: 1px solid var(--border);
             border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow);
@@ -222,6 +222,9 @@
         @media (max-width: 1050px) {
             .cards-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
             .hero-inner { gap: 48px; }
+        }
+        @media (max-width: 1050px) {
+            .skills-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
         }
         @media (max-width: 820px) {
             :root { --header-height: 68px; }
@@ -304,7 +307,7 @@
                 <div class="hero-content">
                     <div class="hero-badge"><span class="status-dot"></span> Available for Professional Opportunities</div>
                     <h1>Faizal Hamdani, A.Md.Kom</h1>
-                    <p class="hero-role">Internal Audit &amp; Business Process <span aria-hidden="true">|</span> ERP System Analyst <span aria-hidden="true">|</span> IT Infrastructure</p>
+                    <p class="hero-role">Supervisor Internal Audit &amp; Business Process <span aria-hidden="true">|</span> ERP System Analyst <span aria-hidden="true">|</span> IT Infrastructure</p>
                     <p class="hero-bio">
                         Praktisi sistem informasi dengan pengalaman di bidang audit operasional, pengendalian internal,
                         inventory management, administrasi, IT support, dan pengembangan sistem ERP berbasis web.
@@ -385,6 +388,16 @@
                     <p>Kompetensi teknis dan fungsional di bidang IT, Audit, dan Manajemen Bisnis.</p>
                 </div>
                 <div class="skills-grid">
+                    <article class="card">
+                        <div class="card-icon"><i class="fas fa-diagram-project" aria-hidden="true"></i></div>
+                        <h3>Business Process</h3>
+                        <ul>
+                            <li>Business Process Analysis &amp; Mapping</li>
+                            <li>SOP &amp; Work Instruction Development</li>
+                            <li>Business Process Improvement (BPI)</li>
+                            <li>KPI, SLA &amp; Performance Monitoring</li>
+                        </ul>
+                    </article>
                     <article class="card">
                         <div class="card-icon"><i class="fas fa-shield-halved" aria-hidden="true"></i></div>
                         <h3>Audit &amp; Compliance</h3>
